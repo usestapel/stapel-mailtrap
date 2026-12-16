@@ -2,7 +2,7 @@
 
 An email trap (mail catcher) for dev/staging: outbound mail is captured into a TrappedEmail journal instead of being sent, and browsed through a read-only, scope-filtered Mail API. Plugs into stapel-notifications' email-provider seam by dotted path (duck-typed send() contract) — no module-to-module import.
 
-Contract: axes 2 · surface 3 · extension points 3 · operations 2 · error codes 44.
+Contract: axes 2 · surface 3 · extension points 3 · operations 2 · error codes 45.
 Generated from docs/capabilities.json by `stapel-llms-txt` — do not edit; drift-gated by `make contract-check`.
 
 ## Configuration axes — what a product switches on
@@ -44,7 +44,7 @@ Paths are relative to `/mailtrap/api/v1/emails/`.
 - GET /{email_id}/ — get_trapped_email
 - GET / — list_trapped_emails
 
-## Error codes (44) — the StapelError envelope
+## Error codes (45) — the StapelError envelope
 Render `t(code, params)`; branch UX on the remediation. Localized text lives in docs/errors.<lang>.md, not here.
 - error.400.bad_request [400] fix_input
 - error.400.captcha_invalid [400] retry
@@ -68,6 +68,7 @@ Render `t(code, params)`; branch UX on the remediation. Localized text lives in 
 - error.400.verification_invalid_factor [400] verify
 - error.401.unauthorized [401] reauthenticate
 - error.402.payment_required [402] retry
+- error.403.delegation_scope [403] bug
 - error.403.forbidden [403] retry
 - error.403.network_blocked [403] contact_support
 - error.403.verification_enrollment_required [403] verify
