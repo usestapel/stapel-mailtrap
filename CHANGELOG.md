@@ -6,6 +6,8 @@ to pre-1.0 semver (**minor = breaking**, patch = compatible).
 
 ## [Unreleased]
 
+## [0.2.2] - 2026-12-16
+
 ### Fixed
 - `TrappedEmail` declares `CDN_EXEMPT_FIELDS` for `attachments` (metadata dicts,
   never CDN refs), so stapel-core's `stapel_core.cdn.E003` does not flag it.
