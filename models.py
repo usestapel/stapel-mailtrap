@@ -29,6 +29,13 @@ class TrappedEmail(models.Model):
     command / Celery task), which is unaffected by admin permissions.
     """
 
+    # stapel-core stapel_core.cdn.E003: a media-named JSON column must say what
+    # it holds when it is not a CdnRef field.
+    CDN_EXEMPT_FIELDS = {
+        "attachments": "metadata dicts (filename/content_type/size) of a "
+        "captured message; no CDN refs, no bytes",
+    }
+
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
 
     to_email = models.CharField(max_length=998)
