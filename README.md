@@ -30,7 +30,7 @@ pip install stapel-mailtrap
 | Config axes | 2 |
 | Usage surface | 3 |
 | Extension points | 3 |
-| Error codes | 44 |
+| Error codes | 45 |
 | Fleet dependencies | [`stapel-core`](https://github.com/usestapel/stapel-core) · [`stapel-notifications`](https://github.com/usestapel/stapel-notifications) (optional) |
 
 ## Documentation
